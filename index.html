@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS 學習指南</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Inter 字體 (Tailwind 預設包含) -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* 簡單的程式碼高亮樣式 */
+        pre[class*="language-"] {
+            padding: 1.25em;
+            margin: 1.5em 0;
+            overflow: auto;
+            border-radius: 0.5rem;
+            background-color: #2d3748; /* gray-800 */
+            color: #e2e8f0; /* gray-300 */
+        }
+        .token.punctuation { color: #a0aec0; } /* gray-500 */
+        .token.tag, .token.selector { color: #63b3ed; } /* blue-400 */
+        .token.attr-name { color: #90cdf4; } /* blue-300 */
+        .token.attr-value, .token.string { color: #f6ad55; } /* orange-300 */
+        .token.property, .token.keyword { color: #68d391; } /* green-400 */
+        .token.comment { color: #a0aec0; } /* gray-500 */
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <!-- 整體容器 -->
+    <div class="flex h-screen bg-gray-100">
+
+        <!-- 側邊導覽列 (Sidebar) -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 transform bg-white shadow-lg transition-transform duration-300 ease-in-out md:translate-x-0 -translate-x-full md:relative">
+            <div class="p-5 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-blue-600">學習指南</h2>
+            </div>
+            <nav class="py-4">
+                <a href="#intro" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    歡迎
+                </a>
+                <a href="#html-basics" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    HTML 基礎
+                </a>
+                <a href="#css-basics" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    CSS 基礎
+                </a>
+                <a href="#box-model" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    CSS 盒模型
+                </a>
+                <a href="#flexbox" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    Flexbox 佈局
+                </a>
+                <a href="#editor" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    HTML 編輯器
+                </a>
+                <a href="#css-adjuster" class="nav-link block px-6 py-3 text-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">
+                    CSS 屬性調整器
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主要內容區域 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 頂部導覽列 (Header) -->
+            <header class="relative z-10 flex items-center justify-between p-4 bg-white shadow-md">
+                <!-- 行動版選單按鈕 -->
+                <button id="menu-button" class="text-gray-600 md:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+                <h1 class="text-2xl font-semibold text-gray-800">HTML & CSS 互動教學</h1>
+                <div><!-- 留空或放置其他按鈕 --></div>
+            </header>
+
+            <!-- 內容捲動區域 -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6 md:p-8">
+                <div class="max-w-4xl mx-auto">
+
+                    <!-- 內容區塊：歡迎 -->
+                    <section id="intro" class="content-section bg-white p-8 rounded-2xl shadow-xl mb-8">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">歡迎來到 HTML & CSS 學習指南</h2>
+                        <p class="text-lg text-gray-700 mb-4">
+                            本指南將帶您進入網頁開發的世界。您將學習到如何使用 HTML (超文件標示語言) 來建構網頁的結構，以及如何使用 CSS (層疊樣式表) 來美化您的網頁。
+                        </p>
+                        <ul class="list-disc list-inside text-lg text-gray-700 space-y-2">
+                            <li><strong>HTML:</strong> 網頁的骨架，定義所有內容。</li>
+                            <li><strong>CSS:</strong> 網頁的皮膚，控制外觀、顏色和佈局。</li>
+                        </ul>
+                        <p class="mt-6 text-lg text-gray-700">
+                            請點擊左側的導覽列來開始您的學習旅程！
+                        </p>
+                    </section>
+
+                    <!-- 內容區塊：HTML 基礎 -->
+                    <section id="html-basics" class="content-section bg-white p-8 rounded-2xl shadow-xl mb-8 hidden">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">HTML 基礎</h2>
+                        <p class="text-lg text-gray-700 mb-6">
+                            HTML (HyperText Markup Language) 是建立網頁的標準標記語言。它使用「標籤」(tags) 來描述網頁的結構。
+                        </p>
+                        
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">基本文件結構</h3>
+                        <p class="text-lg text-gray-700 mb-4">
+                            一個基本的 HTML 文件看起來像這樣：
+                        </p>
+                        <pre class="language-html"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;網頁標題&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;這是一個標題&lt;/h1&gt;
+    &lt;p&gt;這是一個段落。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                        <h3 class="text-2xl font-semibold text-gray-800 mt-8 mb-3">常用標籤</h3>
+                        <ul class="list-disc list-inside text-lg text-gray-700 space-y-4">
+                            <li><code>&lt;h1&gt;</code> 到 <code>&lt;h6&gt;</code>: 標題標籤，<code>&lt;h1&gt;</code> 是最重要的。</li>
+                            <li><code>&lt;p&gt;</code>: 段落標籤。</li>
+                            <li><code>&lt;a href="url"&gt;</code>: 連結標籤。</li>
+                            <li><code>&lt;img src="image.jpg" alt="描述"&gt;</code>: 圖片標籤。</li>
+                            <li><code>&lt;div&gt;</code>: 一個區塊容器，常用於佈局。</li>
+                            <li><code>&lt;span&gt;</code>: 一個行內容器，常用於包裝文字。</li>
+                        </ul>
+                    </section>
+
+                    <!-- 內容區塊：HTML 編輯器 -->
+                    <section id="editor" class="content-section bg-white p-8 rounded-2xl shadow-xl mb-8 hidden">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">HTML 即時編輯器</h2>
+                        <p class="text-lg text-gray-700 mb-6">
+                            在這裡輸入您的 HTML 程式碼，並在下方即時查看結果。
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="min-height: 50vh;">
+                            <!-- 輸入區 -->
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-3">HTML 程式碼</h3>
+                                
+                                <!-- 快捷標籤按鈕 -->
+                                <div class="mb-3 flex flex-wrap gap-2">
+                                    <button class="tag-button bg-blue-500 hover:bg-blue-600 text-white text-sm font-mono py-1 px-3 rounded-md transition-colors" data-template="<h1></h1>" data-cursor-offset="4">h1</button>
+                                    <button class="tag-button bg-blue-500 hover:bg-blue-600 text-white text-sm font-mono py-1 px-3 rounded-md transition-colors" data-template="<p></p>" data-cursor-offset="3">p</button>
+                                    <button class="tag-button bg-blue-500 hover:bg-blue-600 text-white text-sm font-mono py-1 px-3 rounded-md transition-colors" data-template="<div></div>" data-cursor-offset="5">div</button>
+                                    <button class="tag-button bg-green-500 hover:bg-green-600 text-white text-sm font-mono py-1 px-3 rounded-md transition-colors" data-template='<a href=""></a>' data-cursor-offset="9">a</button>
+                                    <button class="tag-button bg-green-500 hover:bg-green-600 text-white text-sm font-mono py-1 px-3 rounded-md transition-colors" data-template='<img src="" alt="">' data-cursor-offset="10">img</button>
+                                    <button class="tag-button bg-gray-500 hover:bg-gray-600 text-white text-sm font-mono py-1 px-3 rounded-md transition-colors" data-template="<ul>\n  <li></li>\n</ul>" data-cursor-offset="7">ul</button>
+                                </div>
+                                
+                                <textarea id="html-input" 
+                                          class="w-full h-full min-h-[40vh] md:min-h-0 p-4 border border-gray-300 rounded-lg shadow-inner font-mono text-sm bg-gray-50 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                          placeholder="例如：<h1>哈囉，世界！</h1><p>這是一個段落。</p>"
+                                ></textarea>
+                            </div>
+
+                            <!-- 輸出區 -->
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-3">即時預覽</h3>
+                                <iframe id="html-output" 
+                                        class="w-full h-full min-h-[40vh] md:min-h-0 border border-gray-300 rounded-lg shadow-inner bg-white"
+                                        sandbox="allow-same-origin"
+                                ></iframe>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 內容區塊：CSS 屬性調整器 -->
+                    <section id="css-adjuster" class="content-section bg-white p-8 rounded-2xl shadow-xl mb-8 hidden">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">CSS 屬性互動調整器</h2>
+                        <p class="text-lg text-gray-700 mb-6">
+                            使用下方的控制器來調整預覽方塊的樣式，並即時查看 CSS 效果。
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" style="min-height: 70vh;">
+                            
+                            <!-- 控制器區域 -->
+                            <div class="space-y-6 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                                <h3 class="text-2xl font-semibold text-gray-800 border-b pb-2">樣式控制器</h3>
+
+                                <!-- Padding (內距) -->
+                                <div>
+                                    <label for="padding-slider" class="block text-md font-medium text-gray-700">Padding (內距): <span id="padding-value">20</span>px</label>
+                                    <input id="padding-slider" type="range" min="0" max="100" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                
+                                <!-- Margin (外距) -->
+                                <div>
+                                    <label for="margin-slider" class="block text-md font-medium text-gray-700">Margin (外距): <span id="margin-value">20</span>px</label>
+                                    <input id="margin-slider" type="range" min="0" max="100" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                </div>
+
+                                <!-- Border Radius (圓角) -->
+                                <div>
+                                    <label for="radius-slider" class="block text-md font-medium text-gray-700">Border Radius (圓角): <span id="radius-value">8</span>px</label>
+                                    <input id="radius-slider" type="range" min="0" max="100" value="8" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                </div>
+
+                                <!-- Background Color (背景顏色) -->
+                                <div class="flex items-center justify-between">
+                                    <label for="bg-color-picker" class="block text-md font-medium text-gray-700">Background Color (背景)</label>
+                                    <input id="bg-color-picker" type="color" value="#3b82f6" class="w-12 h-10 p-0 border-0 rounded-md cursor-pointer">
+                                </div>
+
+                                <!-- Text Color (文字顏色) -->
+                                <div class="flex items-center justify-between">
+                                    <label for="text-color-picker" class="block text-md font-medium text-gray-700">Text Color (文字)</label>
+                                    <input id="text-color-picker" type="color" value="#ffffff" class="w-12 h-10 p-0 border-0 rounded-md cursor-pointer">
+                                </div>
+                                
+                                <!-- Box Shadow (陰影) -->
+                                <div>
+                                    <label for="shadow-input" class="block text-md font-medium text-gray-700">Box Shadow (陰影)</label>
+                                    <input id="shadow-input" type="text" value="0 10px 15px -3px rgba(0, 0, 0, 0.1)" class="w-full p-2 border border-gray-300 rounded-md text-sm">
+                                    <p class="text-xs text-gray-500 mt-1">範例：<code>0 4px 6px rgba(0,0,0,0.1)</code></p>
+                                </div>
+
+                            </div>
+
+                            <!-- 預覽區域 -->
+                            <div class="flex items-center justify-center bg-gray-100 rounded-lg border border-dashed border-gray-400 p-8">
+                                <div id="preview-box" class="flex items-center justify-center text-center transition-all duration-100"
+                                     style="width: 250px; height: 250px; padding: 20px; margin: 20px; border-radius: 8px; background-color: #3b82f6; color: #ffffff; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+                                    <span class="font-semibold text-lg">
+                                        這是一個<br>預覽方塊
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+        <!-- 行動版遮罩 -->
+        <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 hidden md:hidden"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menu-button');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            // 編輯器元素
+            const htmlInput = document.getElementById('html-input');
+            const htmlOutput = document.getElementById('html-output');
+            const tagButtons = document.querySelectorAll('.tag-button');
+
+            // --- CSS 調整器元素 ---
+            const previewBox = document.getElementById('preview-box');
+            
+            const paddingSlider = document.getElementById('padding-slider');
+            const paddingValue = document.getElementById('padding-value');
+            
+            const marginSlider = document.getElementById('margin-slider');
+            const marginValue = document.getElementById('margin-value');
+
+            const radiusSlider = document.getElementById('radius-slider');
+            const radiusValue = document.getElementById('radius-value');
+            
+            const bgColorPicker = document.getElementById('bg-color-picker');
+            const textColorPicker = document.getElementById('text-color-picker');
+            const shadowInput = document.getElementById('shadow-input');
+
+            // 更新 CSS 預覽的函式
+            function updateCssPreview() {
+                if (!previewBox) return;
+
+                const padding = paddingSlider.value;
+                const margin = marginSlider.value;
+                const radius = radiusSlider.value;
+                
+                // 更新樣式
+                previewBox.style.padding = `${padding}px`;
+                previewBox.style.margin = `${margin}px`;
+                previewBox.style.borderRadius = `${radius}px`;
+                previewBox.style.backgroundColor = bgColorPicker.value;
+                previewBox.style.color = textColorPicker.value;
+                previewBox.style.boxShadow = shadowInput.value;
+
+                // 更新顯示的數值
+                paddingValue.textContent = padding;
+                marginValue.textContent = margin;
+                radiusValue.textContent = radius;
+            }
+
+            // 為所有 CSS 控制器添加事件監聽
+            const cssControls = [
+                paddingSlider, 
+                marginSlider, 
+                radiusSlider, 
+                bgColorPicker, 
+                textColorPicker, 
+                shadowInput
+            ];
+
+            cssControls.forEach(control => {
+                if (control) {
+                    control.addEventListener('input', updateCssPreview);
+                }
+            });
+
+            // 初始載入時更新一次 CSS 預覽
+            updateCssPreview();
+            // --- CSS 調整器結束 ---
+
+
+            // 更新預覽的函式
+            function updatePreview() {
+                if (htmlInput && htmlOutput) {
+                    const code = htmlInput.value;
+                    const iframeDoc = htmlOutput.contentWindow.document;
+                    
+                    // 加入基本樣式，使其在 iframe 中看起來更好
+                    const styledCode = `
+                        <html>
+                        <head>
+                            <style>
+                                body { 
+                                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                                    padding: 1rem;
+                                    color: #333;
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            ${code}
+                        </body>
+                        </html>
+                    `;
+                    
+                    iframeDoc.open();
+                    iframeDoc.write(styledCode);
+                    iframeDoc.close();
+                }
+            }
+
+            // 監聽輸入
+            if (htmlInput) {
+                htmlInput.addEventListener('input', updatePreview);
+                // 初始載入時更新一次
+                updatePreview();
+            }
+
+            // 快捷標籤按鈕功能
+            tagButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const template = button.dataset.template;
+                    const offset = parseInt(button.dataset.cursorOffset, 10);
+                    const start = htmlInput.selectionStart;
+                    const end = htmlInput.selectionEnd;
+                    const text = htmlInput.value;
+
+                    // 插入模板
+                    htmlInput.value = text.substring(0, start) + template + text.substring(end);
+                    
+                    // 設定新的游標位置
+                    const newCursorPos = start + offset;
+                    htmlInput.focus(); // 確保 textarea 是焦點
+                    htmlInput.setSelectionRange(newCursorPos, newCursorPos); // 移動游標
+
+                    // 更新預覽
+                    updatePreview();
+                });
+            });
+
+            // 顯示/隱藏側邊欄
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+
+            menuButton.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+
+            // 導覽連結點擊事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    
+                    // 隱藏所有內容區塊
+                    contentSections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+
+                    // 顯示目標區塊
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.remove('hidden');
+                    }
+
+                    // 如果在行動版，隱藏側邊欄
+                    if (window.innerWidth < 768) {
+                        toggleSidebar();
+                    }
+                    
+                    // 移除所有連結的 'active' 狀態 (例如：改變背景色)
+                    navLinks.forEach(navLink => {
+                         navLink.classList.remove('bg-blue-100', 'text-blue-700', 'font-semibold');
+                    });
+                    
+                    // 為當前點擊的連結添加 'active' 狀態
+                    link.classList.add('bg-blue-100', 'text-blue-700', 'font-semibold');
+                });
+            });
+
+            // 預設顯示第一個導覽連結的內容
+            if (navLinks.length > 0) {
+                navLinks[0].click();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
